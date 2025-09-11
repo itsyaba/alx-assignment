@@ -6,7 +6,8 @@ INNER JOIN users u ON b.user_id = u.id;
 -- LEFT JOIN: properties + reviews (include properties without reviews)
 SELECT p.id AS property_id, p.name, r.id AS review_id, r.rating
 FROM properties p
-LEFT JOIN reviews r ON p.id = r.property_id;
+LEFT JOIN reviews r ON p.id = r.property_id
+ORDER BY p.id;
 
 -- FULL OUTER JOIN: users + bookings
 SELECT u.id AS user_id, u.name, b.id AS booking_id
